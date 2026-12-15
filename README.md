@@ -30,11 +30,11 @@ Blue team security analyst focused on alert triage, incident investigation, and 
 
 **[investigation-casefiles](https://github.com/mahialjaber/investigation-casefiles)** — Structured alert triage and incident investigation case files: evidence timelines, disproving benign hypotheses, IOC extraction, and containment playbooks.
 
-**[threat-detection-soc-lab](https://github.com/mahialjaber/threat-detection-soc-lab)** — End-to-end AWS & Windows detection lab: Splunk Universal Forwarder ingestion, custom SPL correlation searches, and Hydra / Atomic Red Team attack emulation mapped to MITRE ATT&CK. The whole pipeline, not a rule in isolation.
-
 **[wazuh-setup-and-lab-tasks](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks)** — 10 hands-on Wazuh detection engineering & threat hunting challenges: AWS CloudTrail, real-time FIM differential analysis, custom PCRE2 rules, VirusTotal CTI, active response containment, and OpenSearch Dev Tools REST querying.
 
 **[Decodora](https://github.com/mahialjaber/Decodora)** — Zero-recipe, multi-layer payload unwrapper & IOC extractor for SOC triage, live on [GitHub Pages](https://mahialjaber.github.io/Decodora/): auto-peels up to 6 encoding layers (PowerShell `-enc`, Gzip/Deflate, Base85, Hex, Reversed scripts, SafeLinks/Proofpoint) and exports defanged IOCs 100% locally under strict `connect-src 'none'` CSP.
+
+**[threat-detection-soc-lab](https://github.com/mahialjaber/threat-detection-soc-lab)** — End-to-end AWS & Windows detection lab: Splunk Universal Forwarder ingestion, custom SPL correlation searches, and Hydra / Atomic Red Team attack emulation mapped to MITRE ATT&CK. The whole pipeline, not a rule in isolation.
 
 ---
 
@@ -95,11 +95,19 @@ Sample rules: [Wazuh custom rules tuned against live lab traffic →](https://gi
   <img height="34" src="https://img.shields.io/badge/AWS_CloudTrail-116E7C?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTE3LjQgMTIuOUg2LjZBNC43IDQuNyAwIDAgMSA2LjEgMy42YTYuMiA2LjIgMCAwIDEgMTEuNyAxLjUgNCA0IDAgMCAxLS40IDcuOHoiLz48Y2lyY2xlIGN4PSI1LjYiIGN5PSIxOC42IiByPSIyIi8%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxOC42IiByPSIyIi8%2BPGNpcmNsZSBjeD0iMTguNCIgY3k9IjE4LjYiIHI9IjIiLz48L3N2Zz4%3D&logoColor=white" alt="AWS CloudTrail"/>
 </p>
 
-**Scripting**
+**Triage &amp; Enrichment**
+
+<p>
+  <img height="34" src="https://img.shields.io/badge/VirusTotal-6D4AA6?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal"/>
+  <img height="34" src="https://img.shields.io/badge/CyberChef-6D4AA6?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTEyIDIuMmE0LjYgNC42IDAgMCAwLTQuMyAzQTQuNCA0LjQgMCAwIDAgMyA5LjZhNC40IDQuNCAwIDAgMCAzLjIgNC4ydjUuNGgxMS42di01LjRBNC40IDQuNCAwIDAgMCAyMSA5LjZhNC40IDQuNCAwIDAgMC00LjctNC40IDQuNiA0LjYgMCAwIDAtNC4zLTN6Ii8%2BPHBhdGggZD0iTTYuMiAyMC40aDExLjZ2MS44SDYuMnoiLz48L3N2Zz4%3D&logoColor=white" alt="CyberChef"/>
+</p>
+
+**Scripting &amp; OS**
 
 <p>
   <img height="34" src="https://img.shields.io/badge/Python-44506B?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
   <img height="34" src="https://img.shields.io/badge/PowerShell-44506B?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMS40IDMuMmgyMS4ydjE3LjZIMS40em0yLjMgMi4zdjEzaDE2LjZ2LTEzeiIvPjxwYXRoIGQ9Ik01LjYgOC4xIDEwIDExLjhsLTQuNCAzLjd6Ii8%2BPHBhdGggZD0iTTExLjIgMTMuNmg2LjZ2MS45aC02LjZ6Ii8%2BPC9zdmc%2B&logoColor=white" alt="PowerShell"/>
+  <img height="34" src="https://img.shields.io/badge/Linux-44506B?style=for-the-badge&logo=linux&logoColor=white" alt="Linux"/>
 </p>
 
 **Frameworks &amp; Emulation**
