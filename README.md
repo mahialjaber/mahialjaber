@@ -40,41 +40,18 @@ Blue team security analyst focused on alert triage, incident investigation, and 
 
 ## In the lab
 
-Techniques I've run end to end: executed the behaviour, pulled the telemetry, wrote the rule, tuned out the noise.
+Techniques I've run end to end: executed the behaviour, pulled the telemetry, wrote the rule, tuned out the noise. Each row links to the write-up and evidence.
 
 | Technique | ATT&CK | Telemetry | Detection logic |
 |---|---|---|---|
-| RDP & SSH Brute Force | T1110.001 | Windows 4625/4624 & Linux `/var/log/secure` | Event correlation tracking failure surges followed by success + dynamic `firewall-drop` |
-| Encoded PowerShell Execution | T1059.001 | Sysmon EID 1, Windows 4688 | Obfuscated Base64 CLI flags (`-e`, `-ec`, `-enc`, `pwsh.exe`) spawned by non-standard parents |
-| AWS IAM User Creation | T1136.003 | CloudTrail (`aws-s3` wodle) | Root/privileged ARN invoking `CreateUser` via AWS Management Console or CLI |
-| System Binary Integrity Tampering | T1565.001 | Linux `syscheck` FIM (`inotify`) | Real-time differential diff alerts on unexpected file modifications in `/usr/bin/` |
-| Malicious Payload Drop + CTI Enrichment | T1203 | FIM hash → `wazuh-integratord` | Automated VirusTotal API lookup matching known malicious hashes (e.g. EICAR 66/68 detection) |
-| Network Service Discovery | T1046 | Suricata `eve.json` NIDS | Port scan signature (`Rule 86601`) paired with scoped child suppression (`Rule 100060`) |
+| [RDP & SSH Brute Force](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-05-active-defense-ip-blocking) | T1110.001 | Windows 4625/4624 & Linux `/var/log/secure` | Event correlation tracking failure surges followed by success + dynamic `firewall-drop` |
+| [Encoded PowerShell Execution](https://github.com/mahialjaber/threat-detection-soc-lab) | T1059.001 | Windows 4688 (process creation) | Obfuscated Base64 CLI flags (`-e`, `-ec`, `-enc`, `pwsh.exe`) spawned by non-standard parents |
+| [AWS IAM User Creation](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-01-aws-cloudtrail-audit) | T1136.003 | CloudTrail (`aws-s3` wodle) | Root/privileged ARN invoking `CreateUser` via AWS Management Console or CLI |
+| [System Binary Integrity Tampering](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-02-realtime-fim-differential) | T1554 | Linux `syscheck` FIM (`inotify`) | Real-time differential diff alerts on unexpected file modifications in `/usr/bin/` |
+| [Malicious Payload Drop + CTI Enrichment](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-04-virustotal-threat-intel) | T1105 | FIM hash → `wazuh-integratord` | Automated VirusTotal API lookup matching known malicious hashes (e.g. EICAR 66/68 detection) |
+| [Network Service Discovery](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-08-suricata-nids-correlation) | T1046 | Suricata `eve.json` NIDS | Port scan signature (`Rule 86601`) paired with [scoped child suppression](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/tree/main/tasks/task-10-false-positive-tuning) (`Rule 100060`) |
 
-Detection rule example from the lab (Sysmon Encoded PowerShell execution):
-
-```yaml
-title: Suspicious Encoded PowerShell Execution
-status: experimental
-logsource:
-  product: windows
-  category: process_creation   # works with Sysmon EID 1 and Security 4688
-detection:
-  selection_img:
-    Image|endswith:
-      - '\powershell.exe'
-      - '\pwsh.exe'
-  selection_flag:
-    # -e, -ec, -en, -enc ... -encodedcommand, with '-' or '/' prefix, any case,
-    # followed by a Base64-looking argument. Does not match -ExecutionPolicy.
-    CommandLine|re: '(?i)\s[-/]e(c|n[a-z]*)?\s+["'']?[A-Za-z0-9+/=]{16,}'
-  condition: selection_img and selection_flag
-level: high
-falsepositives:
-  - Legitimate administrative orchestration scripts (verify parent process lineage before escalating)
-```
-
-Same detection logic as the encoded-PowerShell reference query in `threat-detection-soc-lab` (Sysmon was not part of that lab run, so validating it against real Sysmon telemetry is on my to-do list).
+Sample rules: [Wazuh custom rules tuned against live lab traffic →](https://github.com/mahialjaber/wazuh-setup-and-lab-tasks/blob/main/detections/local_rules.xml)
 
 ---
 
